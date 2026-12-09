@@ -89,12 +89,6 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install fastapi uvicorn pandas scikit-learn joblib python-multipart supabase python-dotenv
 ```
 
-Create a `.env` file inside the `backend` folder:
-```env
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_KEY=your_supabase_service_or_anon_key
-```
-
 Ensure `unified_parkinsons_model.joblib`, `unified_scaler.joblib`, and `unified_features.joblib` are present in the backend directory, then start the server:
 ```bash
 uvicorn main:app --reload --port 8000
