@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import jsPDF from 'jspdf';
 import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -375,6 +375,37 @@ function DietPlans() {
 }
 
 function Telehealth() {
+  useEffect(() => {
+    const container = document.getElementById('cal-id');
+    if (container) container.innerHTML = '';
+
+    const initCal = () => {
+      if (window.Cal) {
+        window.Cal('init', { origin: 'https://cal.id' });
+        window.Cal('ui', {
+          theme: 'light',
+          styles: { branding: { brandColor: '#1F8A8C' } },
+        });
+        window.Cal('inline', {
+          elementOrSelector: '#cal-id',
+          calLink: 'tejas-m/preliminary-clinical-review',
+          height: 640,
+        });
+      }
+    };
+
+    const existingScript = document.querySelector('script[src="https://cal.id/embed.js"]');
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.src = 'https://cal.id/embed.js';
+      script.async = true;
+      script.onload = initCal;
+      document.body.appendChild(script);
+    } else {
+      initCal();
+    }
+  }, []);
+
   return (
     <motion.div variants={pageAnimation} initial="initial" animate="animate" exit="exit">
       <PageHero
@@ -387,14 +418,9 @@ function Telehealth() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.25, duration: 0.5 }}
         className="booking-frame"
+        style={{ height: 'auto', minHeight: '640px' }}
       >
-        <iframe
-          src="https://cal.id/tejas-m"
-          width="100%"
-          height="100%"
-          frameBorder="0"
-          title="Telehealth Booking"
-        ></iframe>
+        <div id="cal-id" style={{ width: '100%', minHeight: '640px' }} />
       </motion.div>
     </motion.div>
   );
